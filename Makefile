@@ -59,9 +59,11 @@ studies: $(MODULE)
 test-%: $(BUILD_DIR)/test_%
 	@"$<"
 
+# Without -fno-sanitize-recover, undefined behaviour is printed but the program still succeeds.
 sanitize:
 	@$(MAKE) test BUILD_DIR=$(BUILD_DIR)/sanitize \
-	    CXXFLAGS="-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined"
+	    CXXFLAGS="-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined \
+	    -fno-sanitize-recover=all"
 
 clean:
 	rm -rf $(BUILD_DIR)
