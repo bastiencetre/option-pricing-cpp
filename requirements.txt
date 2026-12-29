@@ -1,0 +1,1 @@
+mpmath>=1.3  # only to regenerate tests/reference_values.hpp
