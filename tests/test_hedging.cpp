@@ -59,16 +59,20 @@ int main() {
   });
 
   test("with a risk-neutral drift, the mean P&L is the difference of the two prices", [] {
-    // The gains of the hedge then have zero mean, for any delta and any number of dates.
-    const double expected = bs_price(option, market, 0.25) - bs_price(option, market, 0.18);
-    for (int rebalancings : {1, 10, 63}) {
-      HedgeConfig config = base;
-      config.implied_vol = 0.25;
-      config.hedge_vol = 0.35;
-      config.realized_vol = 0.18;
-      config.drift = market.rate;
-      config.rebalancings = rebalancings;
-      const PnlSummary s = run(config);
+    // The gains of the hedge then have zero mean, for any delta and any number of dates. The high
+    // rate and dividend yield make a missing discount or a missing dividend visible.
+    const Option one_year{OptionType::call, 100.0, 1.0};
+    const Market high_rates{.spot = 100.0, .rate = 0.20, .dividend = 0.15};
+    const double expected =
+        bs_price(one_year, high_rates, 0.4) - bs_price(one_year, high_rates, 0.2);
+    for (int rebalancings : {4, 63}) {
+      const HedgeConfig config{.implied_vol = 0.4,
+                               .hedge_vol = 0.3,
+                               .realized_vol = 0.2,
+                               .drift = high_rates.rate,
+                               .rebalancings = rebalancings,
+                               .paths = 40'000};
+      const PnlSummary s = summarize(hedge_pnl(one_year, high_rates, config));
       near_abs(s.mean, expected, 4.0 * s.std_error, std::to_string(rebalancings) + " dates");
     }
   });

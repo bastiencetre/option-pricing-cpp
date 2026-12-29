@@ -12,36 +12,49 @@ namespace pricing {
 
 namespace {
 
-// Running means, variances and covariance of pairs (x, y), updated without storing the samples
-// and without subtracting large sums (Welford's algorithm).
+// Means, variances and covariance of pairs (x, y), without storing the samples. The sums are taken
+// around the first sample: a variance computed from raw sums of squares would lose digits when the
+// mean is large compared with the standard deviation.
 class PairStatistics {
  public:
   void add(double x, double y) {
-    ++count_;
-    const double dx = x - mean_x_;
-    const double dy = y - mean_y_;
-    mean_x_ += dx / count_;
-    mean_y_ += dy / count_;
-    sum_xx_ += dx * (x - mean_x_);
-    sum_yy_ += dy * (y - mean_y_);
-    sum_xy_ += dx * (y - mean_y_);
+    if (count_ == 0.0) {
+      origin_x_ = x;
+      origin_y_ = y;
+    }
+    const double dx = x - origin_x_;
+    const double dy = y - origin_y_;
+    count_ += 1.0;
+    sum_x_ += dx;
+    sum_y_ += dy;
+    sum_xx_ += dx * dx;
+    sum_yy_ += dy * dy;
+    sum_xy_ += dx * dy;
   }
 
-  Estimate estimate_x() const { return {mean_x_, std::sqrt(sum_xx_ / (count_ - 1.0) / count_)}; }
+  Estimate estimate_x() const {
+    const double scatter = std::max(sum_xx_ - sum_x_ * sum_x_ / count_, 0.0);
+    return {origin_x_ + sum_x_ / count_, std::sqrt(scatter / (count_ - 1.0) / count_)};
+  }
 
   // Mean of x - beta (y - mean of y), with the beta that minimises the variance. Estimating beta
   // on the same samples adds a bias of order 1 / count, negligible against the standard error.
   Estimate estimate_with_control(double true_mean_y) const {
-    if (!(sum_yy_ > 0.0)) return estimate_x();
-    const double beta = sum_xy_ / sum_yy_;
-    const double residual = std::max(sum_xx_ - beta * sum_xy_, 0.0);
-    return {mean_x_ - beta * (mean_y_ - true_mean_y),
-            std::sqrt(residual / (count_ - 2.0) / count_)};
+    const double xx = sum_xx_ - sum_x_ * sum_x_ / count_;
+    const double yy = sum_yy_ - sum_y_ * sum_y_ / count_;
+    const double xy = sum_xy_ - sum_x_ * sum_y_ / count_;
+    if (!(yy > 0.0)) return estimate_x();
+    const double beta = xy / yy;
+    const double mean_x = origin_x_ + sum_x_ / count_;
+    const double mean_y = origin_y_ + sum_y_ / count_;
+    const double residual = std::max(xx - beta * xy, 0.0);
+    return {mean_x - beta * (mean_y - true_mean_y), std::sqrt(residual / (count_ - 2.0) / count_)};
   }
 
  private:
   double count_ = 0.0;
-  double mean_x_ = 0.0, mean_y_ = 0.0;
+  double origin_x_ = 0.0, origin_y_ = 0.0;
+  double sum_x_ = 0.0, sum_y_ = 0.0;
   double sum_xx_ = 0.0, sum_yy_ = 0.0, sum_xy_ = 0.0;
 };
 

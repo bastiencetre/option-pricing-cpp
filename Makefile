@@ -28,7 +28,7 @@ ifeq ($(shell uname),Darwin)
 PY_LDFLAGS = -undefined dynamic_lookup
 endif
 
-.PHONY: all test sanitize python test-python clean help
+.PHONY: all test sanitize python test-python studies clean help
 all: $(LIB) $(TEST_BINS)
 
 help:
@@ -37,6 +37,7 @@ help:
 	@echo "make test-<suite>    run one suite: $(SUITES)"
 	@echo "make python          build the Python module in $(MODULE_DIR)"
 	@echo "make test-python     test the Python module"
+	@echo "make studies         recompute every number and figure of the README"
 	@echo "make sanitize        run the tests with the address and undefined-behaviour sanitizers"
 	@echo "make clean           remove $(BUILD_DIR)"
 
@@ -49,6 +50,11 @@ python: $(MODULE)
 test-python: $(MODULE)
 	@PYTHONPATH=$(MODULE_DIR) PYTHONDONTWRITEBYTECODE=1 \
 	    $(PYTHON) -m pytest -q -p no:cacheprovider tests/python
+
+# The timings run last and alone, so that nothing else uses the processor.
+studies: $(MODULE)
+	@for s in monte_carlo finite_differences hedging timings; do \
+	    PYTHONPATH=$(MODULE_DIR) PYTHONDONTWRITEBYTECODE=1 $(PYTHON) studies/$$s.py || exit 1; done
 
 test-%: $(BUILD_DIR)/test_%
 	@"$<"

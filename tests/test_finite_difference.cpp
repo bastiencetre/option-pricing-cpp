@@ -75,6 +75,18 @@ int main() {
     }
   });
 
+  test("the values imposed at the ends of the grid are right", [] {
+    for (OptionType type : {OptionType::call, OptionType::put}) {
+      const Option option{type, 100.0, 1.0};
+      const FdSolution solution =
+          fd_solve(option, market, vol, Exercise::european, {.space_steps = 800});
+      for (double spot : {31.0, 320.0}) {  // the grid spans about 30 to 330
+        near_abs(solution.price(spot), bs_price(option, {spot, market.rate, market.dividend}, vol),
+                 1e-3, "S = " + std::to_string(spot));
+      }
+    }
+  });
+
   test("Crank-Nicolson is of order 2, implicit Euler of order 1 in time", [] {
     // Both steps divided by 2: the error is divided by 4.
     const double coarse = european_error(atm_call, {.space_steps = 200, .time_steps = 50});
