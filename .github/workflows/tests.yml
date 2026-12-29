@@ -23,3 +23,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: make sanitize CXX=clang++
+
+  python-module:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: make test-python
