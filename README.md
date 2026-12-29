@@ -115,10 +115,10 @@ The figure is at the top of the page; 20,000 paths:
 
 | hedging dates | std of the P&L, no cost | theory | mean cost at 5 bp | mean loss in the worst 5 %, with cost |
 |---|---|---|---|---|
-| 13 (weekly) | 0.928 | 0.976 | 0.106 | 2.299 |
+| 13 (weekly) | 0.928 | 0.976 | 0.111 | 2.299 |
 | 63 (daily) | 0.434 | 0.443 | 0.182 | 1.245 |
 | 252 | 0.219 | 0.222 | 0.308 | **0.915** |
-| 1008 | 0.110 | 0.111 | 0.559 | 1.074 |
+| 1008 | 0.110 | 0.111 | 0.558 | 1.074 |
 
 * **Frequency.** The risk decreases like `sqrt(pi / 4) · vega · vol / sqrt(dates)` (Derman and
   Kamal), but the cost keeps growing: beyond some frequency, the bad cases get worse again.

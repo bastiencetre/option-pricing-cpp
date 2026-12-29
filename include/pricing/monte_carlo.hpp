@@ -7,7 +7,7 @@
 namespace pricing {
 
 struct McConfig {
-  int paths = 100'000;           ///< number of simulated payoffs, an even number >= 4
+  int paths = 100'000;           ///< number of simulated payoffs, an even number >= 6
   std::uint64_t seed = 42;       ///< same seed, same draws
   bool antithetic = false;       ///< simulate Z and -Z, and average each pair
   bool control_variate = false;  ///< correct with a correlated quantity of known mean

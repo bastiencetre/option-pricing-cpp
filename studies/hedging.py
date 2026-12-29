@@ -43,7 +43,9 @@ free = [simulate(int(n)) for n in dates]
 costly = [simulate(int(n), cost=COST) for n in dates]
 theory = np.sqrt(np.pi / 4) * VEGA * SOLD_AT / np.sqrt(dates)
 ax.semilogx(dates, [p.std() for p in free], "o-", color=BLUE, label="risk: std of the P&L")
-ax.semilogx(dates, [-p.mean() for p in costly], "o-", color=ORANGE, label="mean cost at 5 bp")
+# Same draws with and without cost: the difference is exactly the cost paid on each path.
+costs = [(f - c).mean() for f, c in zip(free, costly)]
+ax.semilogx(dates, costs, "o-", color=ORANGE, label="mean cost at 5 bp")
 ax.semilogx(dates, [-shortfall(p) for p in costly], "o-", color=AQUA, label="mean loss in the worst 5 %")
 reference_line(ax, dates, theory, "theory for the risk")
 ax.set_ylim(0, 4.9)
@@ -68,8 +70,8 @@ ax.set_xticks(range(10, 31, 5))
 ax.legend(loc="lower left", fontsize=8.5)
 save(fig, "hedging")
 
-rows = [(n, f"{f.std():.3f}", f"{t:.3f}", f"{-c.mean():.3f}", f"{-shortfall(c):.3f}")
-        for n, f, t, c in zip(dates, free, theory, costly)]
+rows = [(n, f"{f.std():.3f}", f"{t:.3f}", f"{cost:.3f}", f"{-shortfall(c):.3f}")
+        for n, f, t, cost, c in zip(dates, free, theory, costs, costly)]
 table("hedging", ("hedging dates", "std, no cost", "theory", "mean cost, 5 bp",
                   "mean loss in the worst 5 %, 5 bp"), rows)
 

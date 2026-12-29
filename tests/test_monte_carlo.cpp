@@ -223,6 +223,11 @@ int main() {
     using Error = std::invalid_argument;
     throws<Error>([] { mc_price(options[0], market, vol, {.paths = 0}); }, "no path");
     throws<Error>([] { mc_price(options[0], market, vol, {.paths = 101}); }, "odd number");
+    throws<Error>([] { mc_price(options[0], market, vol, {.paths = 4}); }, "too few paths");
+    for (const McConfig& config : all_methods(6)) {
+      is_true(std::isfinite(mc_price(options[0], market, vol, config).std_error),
+              "6 paths, " + describe(config));
+    }
     throws<Error>([] { mc_asian_price(options[0], market, vol, 0, {}); }, "no observation");
     throws<Error>([] { mc_greeks(options[0], market, 0.0, {}); }, "zero volatility");
   });

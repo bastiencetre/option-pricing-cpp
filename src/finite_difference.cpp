@@ -41,6 +41,10 @@ class Solver {
                               std::abs(drift) * option.maturity;
     dx_ = 2.0 * half_width / space_steps;
     operator_ = discretise(market, vol, dx_);
+    // A negative coefficient would let the scheme produce negative prices, and Brennan-Schwartz
+    // relies on its absence.
+    require(operator_.down >= 0.0 && operator_.up >= 0.0,
+            "space_steps is too small for such a low volatility");
 
     spots_.resize(size_ + 1);
     payoff_.resize(size_ + 1);

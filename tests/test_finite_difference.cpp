@@ -198,6 +198,7 @@ int main() {
     throws<Error>([&] { solve(vol, {.space_steps = 101}); }, "odd number of space steps");
     throws<Error>([&] { solve(vol, {.time_steps = 0}); }, "no time step");
     throws<Error>([&] { solve(vol, {}).price(1e6); }, "spot outside the grid");
+    throws<Error>([&] { solve(0.001, {.space_steps = 40}); }, "grid too coarse for the volatility");
   });
 
   return check::summary("finite_difference");

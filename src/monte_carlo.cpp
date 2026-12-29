@@ -68,7 +68,8 @@ struct PathGreeks {
 };
 
 void validate(const McConfig& config) {
-  require(config.paths >= 4 && config.paths % 2 == 0, "paths must be even and at least 4");
+  // Three pairs at least: the control variate estimates two parameters.
+  require(config.paths >= 6 && config.paths % 2 == 0, "paths must be even and at least 6");
 }
 
 double payoff(OptionType type, double spot, double strike) {
