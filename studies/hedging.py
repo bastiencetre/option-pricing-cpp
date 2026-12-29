@@ -27,8 +27,8 @@ fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.0))
 
 ax = axes[0]
 bins = np.linspace(-8, 8, 161)
-for days, color, label in ((21, BLUE, "every month"), (5, ORANGE, "every week"), (1, AQUA, "every day")):
-    pnl = simulate(63 // days)
+for count, color, label in ((3, BLUE, "every month"), (13, ORANGE, "every week"), (63, AQUA, "every day")):
+    pnl = simulate(count)
     ax.hist(pnl, bins, density=True, histtype="step", color=color, linewidth=2,
             label=f"{label}: std {pnl.std():.2f}")
 ax.set_title("P&L distribution, no cost")
