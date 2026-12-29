@@ -6,7 +6,7 @@
 |---|---|---|
 | Black-Scholes | prices, greeks, implied volatility | done |
 | Monte Carlo | geometric Brownian motion, variance reduction, Asian options | done |
-| Finite differences | explicit, implicit and Crank-Nicolson schemes, American put | planned |
+| Finite differences | explicit, implicit and Crank-Nicolson schemes, American options | done |
 | Delta hedging | simulated P&L with transaction costs | planned |
 | Python bindings | same functions from Python, C++ against NumPy timings | planned |
 
