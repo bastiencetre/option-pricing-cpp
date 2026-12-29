@@ -4,7 +4,7 @@
 
 | Component | What it does | Status |
 |---|---|---|
-| Black-Scholes | prices, greeks, implied volatility | in progress: interface and tests written |
+| Black-Scholes | prices, greeks, implied volatility | done |
 | Monte Carlo | geometric Brownian motion, variance reduction, Asian options | planned |
 | Finite differences | explicit, implicit and Crank-Nicolson schemes, American put | planned |
 | Delta hedging | simulated P&L with transaction costs | planned |
