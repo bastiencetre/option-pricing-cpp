@@ -1,1 +1,7 @@
-mpmath>=1.3  # only to regenerate tests/reference_values.hpp
+# The C++ library and its tests need none of these packages.
+pybind11>=3.0    # Python module
+numpy>=2.0       # Python module, studies
+scipy>=1.13      # comparison with NumPy
+matplotlib>=3.9  # figures
+pytest>=8.0      # tests of the Python module
+mpmath>=1.3      # scripts/make_reference_values.py

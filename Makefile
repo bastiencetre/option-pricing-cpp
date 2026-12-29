@@ -11,7 +11,7 @@ endif
 FLAGS     := -std=c++20 $(WARNINGS) -Iinclude $(CXXFLAGS)
 
 # Test suites, in the order in which they make sense.
-SUITES    := normal price greeks implied_vol
+SUITES    := normal price greeks implied_vol monte_carlo
 
 LIB       := $(BUILD_DIR)/libpricing.a
 OBJECTS   := $(patsubst src/%.cpp,$(BUILD_DIR)/%.o,$(wildcard src/*.cpp))
