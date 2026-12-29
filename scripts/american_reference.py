@@ -17,6 +17,8 @@ CASES = [
     ("put", 44.0, 40.0, 0.06, 0.0, 0.40, 2.0),
     ("put", 100.0, 100.0, 0.05, 0.03, 0.25, 1.0),
     ("call", 100.0, 100.0, 0.03, 0.07, 0.30, 1.0),
+    ("put", 100.0, 100.0, -0.01, -0.03, 0.08, 5.0),  # negative rates: exercise between two spots
+    ("put", 35.0, 100.0, -0.01, -0.03, 0.08, 5.0),  # below the lower one, waiting is better
 ]
 
 

@@ -54,6 +54,9 @@ class FdSolution {
 /// time step solves the resulting linear complementarity problem exactly with the algorithm of
 /// Brennan and Schwartz (1977). An explicit step simply takes the maximum with the payoff.
 ///
+/// The algorithm assumes a single exercise boundary. There can be two with negative rates (put with
+/// q < r < 0, call with r < q < 0): the solution of each step is then only approximate.
+///
 /// Throws std::invalid_argument if the volatility or the maturity is zero, or if the grid is too
 /// coarse for a volatility that is tiny compared with the rates: |r - q - vol^2 / 2| dx > vol^2.
 FdSolution fd_solve(const Option& option, const Market& market, double vol, Exercise exercise,

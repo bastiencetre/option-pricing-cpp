@@ -139,6 +139,9 @@ int main() {
         {{OptionType::put, 40.0, 2.0}, {44.0, 0.06}, 0.40, 5.646732},
         {{OptionType::put, 100.0, 1.0}, {100.0, 0.05, 0.03}, 0.25, 8.882702},
         {{OptionType::call, 100.0, 1.0}, {100.0, 0.03, 0.07}, 0.30, 10.040503},
+        // Negative rates: the put is exercised between two boundaries, 35 is below the lower one.
+        {{OptionType::put, 100.0, 5.0}, {100.0, -0.01, -0.03}, 0.08, 4.369826},
+        {{OptionType::put, 100.0, 5.0}, {35.0, -0.01, -0.03}, 0.08, 65.022506},
     };
     for (const auto& c : cases) {
       const double price = fd_price(c.option, c.market, c.vol, Exercise::american,
